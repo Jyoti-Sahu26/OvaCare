@@ -1,0 +1,779 @@
+:root {
+    --oc-ink: #16211f;
+    --oc-muted: #5d6865;
+    --oc-surface: rgba(255, 255, 255, 0.92);
+    --oc-surface-strong: rgba(255, 255, 255, 0.98);
+    --oc-line: rgba(25, 73, 69, 0.13);
+    --oc-teal: #177f79;
+    --oc-teal-bright: #22aaa0;
+    --oc-rose: #ef5b7a;
+    --oc-gold: #f0a43a;
+    --oc-blue: #3b5bdb;
+    --oc-shadow-sm: 0 8px 22px rgba(18, 42, 39, 0.08);
+    --oc-shadow-md: 0 18px 42px rgba(18, 42, 39, 0.12);
+    --oc-shadow-lg: 0 28px 70px rgba(18, 42, 39, 0.16);
+    --oc-radius-card: 8px;
+    --oc-radius-control: 8px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--oc-ink);
+    overflow-x: hidden;
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+}
+
+body.oc-cinema-active {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body.oc-cinema-active::before,
+body.oc-cinema-active::after {
+    background: transparent !important;
+    opacity: 0 !important;
+}
+
+body.oc-cinema-active > :not(.oc-cinema-bg):not(script) {
+    position: relative;
+    z-index: 1;
+}
+
+body.oc-js {
+    opacity: 1;
+}
+
+body.oc-js.oc-ready {
+    opacity: 1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.08) 44%, rgba(31, 157, 148, 0.10)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 18px);
+    background-size: 160% 160%, auto;
+    animation: ocAmbientShift 18s ease-in-out infinite alternate;
+}
+
+.oc-cinema-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+}
+
+.oc-cinema-video,
+.oc-cinema-poster,
+.oc-cinema-poster::before,
+.oc-cinema-poster::after {
+    position: absolute;
+    inset: 0;
+}
+
+.oc-cinema-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    opacity: 0;
+    transform: scale(1.04);
+    filter: saturate(1.18) contrast(1.06);
+    mix-blend-mode: soft-light;
+    transition: opacity 900ms ease, transform 900ms ease;
+}
+
+.oc-cinema-video.oc-loaded {
+    opacity: 0;
+    transform: scale(1);
+}
+
+.oc-cinema-poster {
+    background-image: var(--oc-cinema-image);
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.08);
+    display: none;
+    opacity: 0;
+    filter: saturate(1.24) contrast(1.08);
+    mix-blend-mode: soft-light;
+    animation: ocKenBurns 18s ease-in-out infinite alternate;
+}
+
+.oc-cinema-poster::before {
+    content: "";
+    background:
+        linear-gradient(110deg, transparent, rgba(31,157,148,0.14) 42%, transparent),
+        linear-gradient(30deg, transparent, rgba(239,91,122,0.10), transparent);
+}
+
+.oc-cinema-poster::after {
+    content: "";
+    opacity: 0.34;
+    background:
+        linear-gradient(90deg, transparent 0 47%, rgba(255,255,255,0.44) 50%, transparent 53%),
+        repeating-linear-gradient(0deg, rgba(31,157,148,0.08) 0 1px, transparent 1px 10px);
+    background-size: 140px 100%, auto;
+    animation: ocLightSweep 7s ease-in-out infinite;
+}
+
+.oc-cinema-overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background: transparent;
+}
+
+.oc-cinema-vignette {
+    position: absolute;
+    inset: -8%;
+    display: none;
+    background: transparent;
+}
+
+.oc-cinema-grain {
+    position: absolute;
+    inset: 0;
+    display: none;
+    opacity: 0;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(0,0,0,0.18) 0 1px, transparent 1px),
+        radial-gradient(circle at 70% 60%, rgba(0,0,0,0.12) 0 1px, transparent 1px);
+    background-size: 4px 4px, 6px 6px;
+    animation: ocGrain 900ms steps(2, end) infinite;
+}
+
+.oc-cinema-ribbons {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.oc-cinema-ribbons span {
+    position: absolute;
+    width: 46vw;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.40), rgba(31,157,148,0.20), transparent);
+    box-shadow: 0 0 22px rgba(31,157,148,0.12);
+    transform: rotate(-18deg);
+    opacity: 0.22;
+    animation: ocRibbonDrift 9s ease-in-out infinite alternate;
+}
+
+.oc-cinema-ribbons span:nth-child(1) {
+    left: -8%;
+    top: 20%;
+}
+
+.oc-cinema-ribbons span:nth-child(2) {
+    right: -6%;
+    top: 46%;
+    width: 36vw;
+    animation-duration: 12s;
+    animation-delay: -3s;
+}
+
+.oc-cinema-ribbons span:nth-child(3) {
+    left: 36%;
+    bottom: 18%;
+    width: 52vw;
+    animation-duration: 14s;
+    animation-delay: -5s;
+}
+
+nav {
+    position: sticky !important;
+    top: 0;
+    z-index: 2000 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.56);
+    background: rgba(255, 255, 255, 0.84) !important;
+    box-shadow: 0 12px 34px rgba(20, 42, 40, 0.08) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    animation: ocDropIn 520ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+nav .logo {
+    color: var(--oc-rose) !important;
+    letter-spacing: 0 !important;
+}
+
+nav a,
+.dropdown-toggle {
+    position: relative;
+    color: #22302d !important;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+nav a:hover,
+.dropdown-toggle:hover {
+    color: var(--oc-teal) !important;
+    transform: translateY(-1px);
+}
+
+nav a:not(.login-btn)::after,
+.dropdown-toggle::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--oc-teal), var(--oc-rose));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+}
+
+nav a:hover::after,
+.dropdown-toggle:hover::after {
+    transform: scaleX(1);
+}
+
+.dropdown-menu,
+.profile-dropdown,
+#notifSection {
+    border-radius: var(--oc-radius-card) !important;
+    border: 1px solid var(--oc-line) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: var(--oc-shadow-lg) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.container,
+.page-wrapper,
+.main-wrapper,
+.auth-container,
+.auth-wrapper,
+.contact-wrapper,
+section,
+main {
+    position: relative;
+}
+
+.hero,
+.page-header,
+.welcome-box {
+    animation: ocFadeUp 700ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.hero h1,
+.page-header h1,
+.welcome-box h1,
+.section-title,
+.chat-title {
+    letter-spacing: 0 !important;
+    text-wrap: balance;
+}
+
+.card,
+.summary-card,
+.info-card,
+.result-card,
+.form-card,
+.note-card,
+.warning-box,
+.welcome-box,
+.graph-card,
+.profile-box,
+.profile-dropdown,
+.profile-header,
+.mini-card,
+.chat-panel,
+.sidebar,
+.side-card,
+.contact-card,
+.contact-form,
+.auth-card,
+.login-card,
+.register-card,
+.reset-card,
+.form-box,
+.box,
+.flash-box,
+.stress-box,
+.info-box,
+.question-card,
+.bmi-card,
+.result-box,
+.plan-card {
+    border-radius: var(--oc-radius-card) !important;
+    border: 1px solid var(--oc-line) !important;
+    box-shadow: var(--oc-shadow-sm) !important;
+}
+
+.card,
+.summary-card,
+.info-card,
+.form-card,
+.note-card,
+.welcome-box,
+.graph-card,
+.quiz-container,
+.mini-card,
+.chat-panel,
+.sidebar,
+.side-card,
+.contact-card,
+.contact-form,
+.auth-card,
+.login-card,
+.register-card,
+.reset-card,
+.form-box,
+.box,
+.question-card,
+.bmi-card,
+.result-box,
+.plan-card {
+    background-color: var(--oc-surface) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.quiz-container {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.feature-grid .card {
+    background: #f29c9c !important;
+    color: #ffffff !important;
+}
+
+.feature-grid .card h3,
+.feature-grid .card p {
+    color: #ffffff !important;
+}
+
+.feature-grid .card i {
+    color: #1e8f83 !important;
+    background: #ffffff !important;
+}
+
+.result-card {
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.96), rgba(247,253,252,0.94)) !important;
+}
+
+.main-result {
+    border-radius: var(--oc-radius-card) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.84), var(--oc-shadow-sm) !important;
+}
+
+.card,
+.summary-card,
+.info-card,
+.form-card,
+.note-card,
+.graph-card,
+.mini-card,
+.chat-panel,
+.contact-card,
+.auth-card,
+.login-card,
+.register-card,
+.reset-card,
+.form-box,
+.box,
+.question-card,
+.plan-card,
+.result-card {
+    transform-style: preserve-3d;
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease,
+        background-color 220ms ease;
+}
+
+.card:hover,
+.summary-card:hover,
+.info-card:hover,
+.form-card:hover,
+.note-card:hover,
+.graph-card:hover,
+.mini-card:hover,
+.contact-card:hover,
+.auth-card:hover,
+.login-card:hover,
+.register-card:hover,
+.reset-card:hover,
+.form-box:hover,
+.box:hover,
+.question-card:hover,
+.plan-card:hover {
+    border-color: rgba(31, 157, 148, 0.24) !important;
+    box-shadow: var(--oc-shadow-md) !important;
+}
+
+body.oc-tilt .oc-tiltable {
+    transform:
+        perspective(900px)
+        rotateX(var(--oc-tilt-y, 0deg))
+        rotateY(var(--oc-tilt-x, 0deg))
+        translateY(var(--oc-lift, 0));
+}
+
+body.oc-tilt .oc-tiltable:hover {
+    --oc-lift: -4px;
+}
+
+input,
+select,
+textarea {
+    border-radius: var(--oc-radius-control) !important;
+    border: 1px solid rgba(23, 127, 121, 0.20) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: rgba(23, 127, 121, 0.62) !important;
+    box-shadow: 0 0 0 4px rgba(31, 157, 148, 0.14), inset 0 1px 0 rgba(255,255,255,0.95) !important;
+    transform: translateY(-1px);
+}
+
+button,
+.btn,
+.filled,
+.outline,
+.login-btn,
+.download-btn,
+.next-btn,
+.send-btn,
+.clear-btn,
+.top-btn,
+.chip {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--oc-radius-control) !important;
+    letter-spacing: 0 !important;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+button:hover,
+.btn:hover,
+.filled:hover,
+.outline:hover,
+.login-btn:hover,
+.download-btn:hover,
+.next-btn:hover,
+.send-btn:hover,
+.clear-btn:hover,
+.top-btn:hover,
+.chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(23, 127, 121, 0.18);
+}
+
+button:active,
+.btn:active,
+.filled:active,
+.outline:active,
+.login-btn:active,
+.download-btn:active,
+.next-btn:active,
+.send-btn:active,
+.clear-btn:active,
+.top-btn:active,
+.chip:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.oc-ripple {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.56);
+    transform: translate(-50%, -50%) scale(1);
+    animation: ocRipple 620ms ease-out forwards;
+}
+
+.score-ring {
+    filter: drop-shadow(0 18px 28px rgba(23, 127, 121, 0.18));
+    animation: ocSoftPulse 2.8s ease-in-out infinite;
+}
+
+.risk-badge,
+.status-badge,
+.tag {
+    border-radius: 999px !important;
+    box-shadow: 0 8px 20px rgba(20, 42, 40, 0.10);
+}
+
+.message .bubble,
+.typing-wrap,
+.welcome-box {
+    border-radius: var(--oc-radius-card) !important;
+}
+
+.message.bot .bubble,
+.message.user .bubble {
+    animation: ocMessageIn 280ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.left {
+    position: relative;
+    overflow: hidden;
+}
+
+.left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,255,255,0.18), transparent 40%, rgba(23,127,121,0.12));
+    transform: translateX(-40%);
+    animation: ocPanelSheen 8s ease-in-out infinite alternate;
+}
+
+.left > * {
+    position: relative;
+    z-index: 1;
+}
+
+.left img {
+    animation: ocFloat 5.5s ease-in-out infinite;
+}
+
+.form-box,
+.box {
+    background:
+        linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06)),
+        rgba(242, 156, 156, 0.90) !important;
+}
+
+.form-box h2,
+.box h2 {
+    text-wrap: balance;
+}
+
+canvas {
+    filter: drop-shadow(0 16px 26px rgba(18, 42, 39, 0.08));
+}
+
+.oc-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    z-index: 5000;
+    background: linear-gradient(90deg, var(--oc-teal), var(--oc-rose), var(--oc-gold));
+    box-shadow: 0 0 18px rgba(31, 157, 148, 0.32);
+    transition: width 90ms linear;
+}
+
+body.oc-js .oc-reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+}
+
+body.oc-js .oc-reveal.oc-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+        opacity 640ms cubic-bezier(.2,.8,.2,1) var(--oc-delay, 0ms),
+        transform 640ms cubic-bezier(.2,.8,.2,1) var(--oc-delay, 0ms);
+}
+
+body.oc-page-exit {
+    transform: translateY(8px);
+    transition: transform 180ms ease;
+}
+
+img {
+    transition: transform 280ms ease, filter 280ms ease;
+}
+
+.card:hover img,
+.info-card:hover img,
+.hero:hover img {
+    transform: scale(1.015);
+    filter: saturate(1.04) contrast(1.02);
+}
+
+p,
+li,
+a,
+button,
+input,
+select,
+textarea,
+h1,
+h2,
+h3 {
+    overflow-wrap: anywhere;
+}
+
+@keyframes ocFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes ocDropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ocAmbientShift {
+    from {
+        background-position: 0% 0%, 0 0;
+    }
+    to {
+        background-position: 100% 100%, 18px 0;
+    }
+}
+
+@keyframes ocKenBurns {
+    from {
+        transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+    }
+    to {
+        transform: scale(1.17) translate3d(1.5%, 1%, 0);
+    }
+}
+
+@keyframes ocLightSweep {
+    0%, 100% {
+        background-position: -160px 0, 0 0;
+    }
+    50% {
+        background-position: calc(100% + 160px) 0, 0 0;
+    }
+}
+
+@keyframes ocGrain {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(-3px, 2px);
+    }
+}
+
+@keyframes ocRibbonDrift {
+    from {
+        transform: translate3d(-8%, 12px, 0) rotate(-18deg) scaleX(0.96);
+    }
+    to {
+        transform: translate3d(8%, -12px, 0) rotate(-18deg) scaleX(1.04);
+    }
+}
+
+@keyframes ocRipple {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(32);
+    }
+}
+
+@keyframes ocSoftPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.018);
+    }
+}
+
+@keyframes ocMessageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ocPanelSheen {
+    from {
+        transform: translateX(-40%);
+    }
+    to {
+        transform: translateX(36%);
+    }
+}
+
+@keyframes ocFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        position: relative !important;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .card,
+    .summary-card,
+    .info-card,
+    .form-card,
+    .result-card,
+    .graph-card,
+    .mini-card {
+        transform: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 1ms !important;
+    }
+
+    body.oc-js .oc-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

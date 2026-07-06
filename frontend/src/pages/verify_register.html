@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify OTP | OvaCare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#f7f7f7;
+            padding:20px;
+        }
+
+        .box{
+            background:#f29c9c;
+            padding:45px;
+            width:420px;
+            max-width:100%;
+            border-radius:20px;
+            box-shadow:0 20px 40px rgba(0,0,0,0.25);
+            text-align:center;
+        }
+
+        h2{
+            margin-bottom:10px;
+            color:white;
+            font-size:28px;
+        }
+
+        .sub-text{
+            color:white;
+            font-size:14px;
+            line-height:1.6;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:8px;
+            margin:10px 0;
+            font-size:15px;
+            outline:none;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:8px;
+            background:#ff5f73;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:10px;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#ff4757;
+            transform:scale(1.03);
+        }
+
+        .flash-message{
+            background:#fff3f4;
+            color:#b00020;
+            border:1px solid #f3b3bb;
+            padding:10px 12px;
+            border-radius:8px;
+            margin-bottom:15px;
+            font-size:14px;
+        }
+
+        .links{
+            margin-top:16px;
+            display:flex;
+            flex-direction:column;
+            gap:8px;
+        }
+
+        .links a{
+            text-decoration:none;
+            color:#c8003d;
+            font-weight:500;
+        }
+
+        .note{
+            margin-top:16px;
+            color:white;
+            font-size:13px;
+            line-height:1.6;
+        }
+
+        @media(max-width:600px){
+            .box{
+                padding:30px 22px;
+            }
+
+            h2{
+                font-size:24px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ovacare-motion.css') }}">
+</head>
+<body>
+    <div class="box">
+        <h2>Verify Registration OTP</h2>
+        <p class="sub-text">
+            Enter the OTP sent to your email to verify your account and complete registration.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <p class="flash-message">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="post">
+            <input type="text" name="otp" placeholder="Enter OTP" required>
+            <button type="submit">Verify & Create Account</button>
+        </form>
+
+        <div class="links">
+            <a href="{{ url_for('register') }}">Back to Register</a>
+            <a href="{{ url_for('login') }}">Back to Login</a>
+        </div>
+
+        <p class="note">
+            After successful OTP verification, your account will be created and you will be redirected to your home page.
+        </p>
+    </div>
+    <script src="{{ url_for('static', filename='js/ovacare-motion.js') }}" defer></script>
+</body>
+</html>

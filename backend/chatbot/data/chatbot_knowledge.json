@@ -1,0 +1,618 @@
+[
+  {
+    "topic": "stress_basics",
+    "title": "Stress relief basics",
+    "category": "stress_general",
+    "keywords": ["stress", "relax", "calm", "anxiety"],
+    "content": "To reduce stress, start with slow breathing for 2 to 5 minutes, drink water, avoid too much caffeine, sleep on time, and take short walks. Break tasks into small parts and complete one thing at a time."
+  },
+  {
+    "topic": "stress_sleep",
+    "title": "Sleep support for stress",
+    "category": "stress_general",
+    "keywords": ["stress", "sleep", "tired"],
+    "content": "Poor sleep can increase stress. Try sleeping and waking at fixed times, reducing mobile use before bed, and avoiding heavy meals late at night."
+  },
+  {
+    "topic": "stress_immediate_help",
+    "title": "What to do when stressed right now",
+    "category": "stress_general",
+    "keywords": ["stress", "stressed", "overwhelmed", "calm down", "right now"],
+    "content": "If you feel stressed right now, pause for a minute, take slow deep breaths, drink water, sit somewhere quiet, and focus on one small step instead of everything at once. A short walk or gentle stretching can help in the moment."
+  },
+  {
+    "topic": "stress_overthinking",
+    "title": "What to do when overthinking",
+    "category": "stress_general",
+    "keywords": ["overthinking", "stress", "mind", "thoughts"],
+    "content": "When overthinking starts, bring your attention back to the present with slow breathing, water, a short walk, or writing your thoughts down. A small grounded action can interrupt the cycle."
+  },
+  {
+    "topic": "stress_feeling_low",
+    "title": "Feeling low with stress",
+    "category": "stress_general",
+    "keywords": ["low", "down", "stress", "sad"],
+    "content": "Feeling low can happen when stress builds up. Gentle routines like sunlight, talking to someone you trust, eating regularly, and reducing pressure on yourself may help you feel steadier."
+  },
+  {
+    "topic": "stress_anxiety_basics",
+    "title": "Stress and anxiety basics",
+    "category": "stress_general",
+    "keywords": ["anxiety", "stress", "restless", "nervous"],
+    "content": "Stress and anxiety can make the body feel restless and the mind feel crowded. Slowing down, reducing caffeine, moving your body gently, and taking one task at a time can help."
+  },
+  {
+    "topic": "stress_seek_help",
+    "title": "When to seek help for stress",
+    "category": "stress_general",
+    "keywords": ["stress", "help", "doctor", "counselor"],
+    "content": "Please seek extra support if stress is affecting your sleep, appetite, studies, daily life, or feeling of safety. A counselor, doctor, or trusted adult can help you make a plan."
+  },
+  {
+    "topic": "stress_breaks",
+    "title": "Why breaks help stress",
+    "category": "stress_general",
+    "keywords": ["stress", "break", "rest", "pause"],
+    "content": "Short breaks can reduce mental overload. Even a few minutes away from your work, screen, or worries can help your brain reset and focus better."
+  },
+  {
+    "topic": "stress_study_pressure",
+    "title": "Stress from studies",
+    "category": "stress_general",
+    "keywords": ["study", "exam", "college", "stress"],
+    "content": "Study stress can feel intense. Try dividing work into smaller tasks, using short focused study blocks, taking stretch breaks, and getting enough sleep so your mind can recover."
+  },
+  {
+    "topic": "stress_routine",
+    "title": "Simple anti-stress routine",
+    "category": "stress_general",
+    "keywords": ["stress", "routine", "habits", "daily"],
+    "content": "A practical anti-stress routine can include enough water, regular meals, movement, good sleep, reduced screen overload, and a few minutes of breathing or journaling each day."
+  },
+  {
+    "topic": "pcod_basics",
+    "title": "PCOD basics",
+    "category": "pcod_general",
+    "keywords": ["pcod", "pcos", "symptoms", "periods"],
+    "content": "PCOD is a hormonal condition that may involve irregular periods, acne, weight gain, and excess hair growth. It is usually managed with healthy food, exercise, sleep, and medical guidance."
+  },
+  {
+    "topic": "pcod_management",
+    "title": "Managing PCOD step by step",
+    "category": "pcod_general",
+    "keywords": ["pcod", "manage", "control", "reduce", "cure", "get rid"],
+    "content": "PCOD is usually managed rather than instantly removed. Helpful steps include regular exercise, balanced meals with protein and fiber, good sleep, weight management when needed, and guidance from a gynecologist. The goal is to control symptoms and improve hormonal balance over time."
+  },
+  {
+    "topic": "pcod_effects_on_body",
+    "title": "What PCOD can lead to",
+    "category": "pcod_general",
+    "keywords": ["pcod", "cause", "effects", "problems", "symptoms", "impact"],
+    "content": "PCOD can be linked with irregular periods, acne, weight gain, unwanted hair growth, hair thinning, low energy, and difficulty maintaining hormonal balance. Symptoms are different for each person, so proper medical guidance is important."
+  },
+  {
+    "topic": "pcod_symptoms_overview",
+    "title": "Common symptoms of PCOD",
+    "category": "pcod_general",
+    "keywords": ["pcod", "symptoms", "signs", "acne", "periods"],
+    "content": "Common symptoms of PCOD can include irregular periods, acne, weight changes, facial or body hair growth, scalp hair thinning, and low energy. Symptoms vary from person to person."
+  },
+  {
+    "topic": "pcod_irregular_periods",
+    "title": "PCOD and irregular periods",
+    "category": "pcod_general",
+    "keywords": ["pcod", "irregular periods", "cycle", "missed periods"],
+    "content": "Irregular periods are common in PCOD because hormone patterns can affect ovulation. Tracking your cycle and discussing long gaps or major changes with a doctor can be helpful."
+  },
+  {
+    "topic": "pcod_weight_gain",
+    "title": "PCOD and weight gain",
+    "category": "pcod_general",
+    "keywords": ["pcod", "weight gain", "weight", "body"],
+    "content": "Some people with PCOD find weight management harder because hormone and insulin-related changes can affect hunger, cravings, and energy. Steady routines work better than extreme dieting."
+  },
+  {
+    "topic": "pcod_acne",
+    "title": "PCOD and acne",
+    "category": "pcod_general",
+    "keywords": ["pcod", "acne", "skin", "pimples"],
+    "content": "Acne can happen in PCOD because hormones may affect the skin. Balanced meals, sleep, gentle skincare, and medical advice for severe acne can all help."
+  },
+  {
+    "topic": "pcod_hair_growth",
+    "title": "PCOD and extra hair growth",
+    "category": "pcod_general",
+    "keywords": ["pcod", "hair growth", "facial hair", "hirsutism"],
+    "content": "Extra hair growth on the face or body can happen in PCOD. A healthcare professional can explain treatment options and support you with a plan that feels manageable."
+  },
+  {
+    "topic": "pcod_hair_loss",
+    "title": "PCOD and hair fall",
+    "category": "pcod_general",
+    "keywords": ["pcod", "hair loss", "hair fall", "thinning"],
+    "content": "Some people with PCOD notice scalp hair thinning or extra hair fall. Hormones, stress, nutrition, and overall routine can all affect this."
+  },
+  {
+    "topic": "pcod_sleep",
+    "title": "Why sleep matters in PCOD",
+    "category": "pcod_general",
+    "keywords": ["pcod", "sleep", "late nights", "rest"],
+    "content": "Good sleep supports hormone balance, appetite control, and stress management. A more regular sleep pattern can make healthy habits easier to maintain."
+  },
+  {
+    "topic": "pcod_stress_link",
+    "title": "PCOD and stress connection",
+    "category": "pcod_general",
+    "keywords": ["pcod", "stress", "hormones", "mental load"],
+    "content": "Stress does not directly cause PCOD, but high stress can make symptoms harder to manage by affecting sleep, cravings, routine, and energy."
+  },
+  {
+    "topic": "pcod_doctor_support",
+    "title": "When to see a doctor for PCOD",
+    "category": "pcod_general",
+    "keywords": ["pcod", "doctor", "gynecologist", "when to seek help"],
+    "content": "See a doctor if your periods are very irregular, symptoms are getting worse, acne or hair loss is severe, or you feel confused about what to do next."
+  },
+  {
+    "topic": "pcod_tracking",
+    "title": "Tracking symptoms in PCOD",
+    "category": "pcod_general",
+    "keywords": ["pcod", "track", "journal", "symptoms"],
+    "content": "Tracking periods, acne, sleep, stress, exercise, and meals can help you notice patterns. This can also make doctor visits more useful."
+  },
+  {
+    "topic": "pcod_hormone_balance",
+    "title": "Supporting hormone balance in PCOD",
+    "category": "pcod_general",
+    "keywords": ["pcod", "hormone balance", "balance hormones"],
+    "content": "Helpful habits for hormone balance include enough sleep, regular movement, balanced meals, stress management, and staying consistent with medical advice."
+  },
+  {
+    "topic": "pcod_realistic_expectations",
+    "title": "What improvement in PCOD looks like",
+    "category": "pcod_general",
+    "keywords": ["pcod", "improve", "results", "better"],
+    "content": "Improvement in PCOD often looks like better energy, more regular habits, fewer cravings, or better symptom control over time. Progress is usually gradual rather than instant."
+  },
+  {
+    "topic": "pcod_reassurance",
+    "title": "PCOD reassurance",
+    "category": "pcod_general",
+    "keywords": ["pcod", "worried", "scared", "new concern"],
+    "content": "Feeling worried about PCOD is understandable. Many people manage it well with a practical routine, patience, and support from a doctor."
+  },
+  {
+    "topic": "diet_pcod_basics",
+    "title": "Diet for PCOD",
+    "category": "diet_pcod",
+    "keywords": ["diet", "pcod", "food", "protein", "fiber"],
+    "content": "A good PCOD diet includes vegetables, fruits, whole grains, dal, eggs, paneer, tofu, curd, nuts, and seeds. Try to include protein in each meal and reduce sugary drinks and junk food."
+  },
+  {
+    "topic": "diet_pcod_avoid",
+    "title": "Foods to reduce in PCOD",
+    "category": "diet_pcod",
+    "keywords": ["avoid", "pcod", "sugar", "processed food"],
+    "content": "Try to reduce sugary drinks, white bread, cakes, pastries, fried snacks, and highly processed foods. Instead of strict dieting, focus on regular balanced meals."
+  },
+  {
+    "topic": "diet_pcod_breakfast",
+    "title": "Breakfast ideas for PCOD",
+    "category": "diet_pcod",
+    "keywords": ["pcod", "breakfast", "oats", "eggs"],
+    "content": "Helpful PCOD breakfast ideas include oats with seeds, eggs with roti, curd with nuts, paneer with vegetables, or dal chilla. The goal is to include protein and fiber."
+  },
+  {
+    "topic": "diet_pcod_lunch",
+    "title": "Lunch ideas for PCOD",
+    "category": "diet_pcod",
+    "keywords": ["pcod", "lunch", "meal", "plate"],
+    "content": "A practical PCOD lunch can be dal, chicken, tofu, or paneer with vegetables and rice or roti. Try to make half the plate vegetables, one part protein, and one part grains."
+  },
+  {
+    "topic": "diet_pcod_snacks",
+    "title": "Snack ideas for PCOD",
+    "category": "diet_pcod",
+    "keywords": ["pcod", "snacks", "healthy snack", "hunger"],
+    "content": "Good PCOD snacks include fruit with nuts, roasted chana, sprouts, curd, boiled eggs, or a small homemade sandwich with protein."
+  },
+  {
+    "topic": "diet_pcod_protein",
+    "title": "Why protein helps in PCOD",
+    "category": "diet_pcod",
+    "keywords": ["pcod", "protein", "eggs", "paneer", "dal"],
+    "content": "Protein can help you feel fuller and support steadier energy. Try adding eggs, dal, paneer, tofu, curd, fish, or chicken to meals."
+  },
+  {
+    "topic": "diet_pcod_fiber",
+    "title": "Why fiber helps in PCOD",
+    "category": "diet_pcod",
+    "keywords": ["pcod", "fiber", "vegetables", "whole grains"],
+    "content": "Fiber from vegetables, fruits, oats, dal, beans, and whole grains can support digestion and help meals feel more balanced."
+  },
+  {
+    "topic": "diet_pcod_hydration",
+    "title": "Water and PCOD",
+    "category": "diet_pcod",
+    "keywords": ["pcod", "water", "hydration", "drink"],
+    "content": "Water supports energy, digestion, and routine. Keeping a bottle nearby can make hydration easier during the day."
+  },
+  {
+    "topic": "diet_pcod_cravings",
+    "title": "Handling cravings in PCOD",
+    "category": "diet_pcod",
+    "keywords": ["pcod", "cravings", "snacking", "hungry"],
+    "content": "Cravings may feel stronger when meals are skipped or too low in protein. Regular meals and balanced snacks may help reduce this."
+  },
+  {
+    "topic": "diet_pcod_indian_food",
+    "title": "Indian foods for PCOD",
+    "category": "diet_pcod",
+    "keywords": ["pcod", "indian food", "roti", "dal"],
+    "content": "Many home-style Indian foods can fit a PCOD-friendly pattern, such as dal, sabzi, roti, curd, sprouts, eggs, paneer, and fruit. Balanced home meals are often enough."
+  },
+  {
+    "topic": "diet_pcod_realistic",
+    "title": "Realistic diet advice for PCOD",
+    "category": "diet_pcod",
+    "keywords": ["pcod", "diet", "realistic", "start"],
+    "content": "You do not need a perfect diet. A realistic plan with regular meals, more home food, more protein, and fewer processed snacks can still help a lot."
+  },
+  {
+    "topic": "diet_stress_basics",
+    "title": "Diet for stress relief",
+    "category": "diet_stress",
+    "keywords": ["stress", "diet", "food", "calm"],
+    "content": "For stress support, eat balanced meals with fruits, vegetables, oats, nuts, seeds, curd, dal, and enough water. Too much caffeine and excess sugar can worsen stress in some people."
+  },
+  {
+    "topic": "diet_stress_regular_meals",
+    "title": "Why regular meals help stress",
+    "category": "diet_stress",
+    "keywords": ["stress", "regular meals", "skip meals", "energy"],
+    "content": "Skipping meals can make you feel more tired and irritable. Regular meals may help reduce the stress that comes from low energy."
+  },
+  {
+    "topic": "diet_stress_caffeine",
+    "title": "Caffeine and stress",
+    "category": "diet_stress",
+    "keywords": ["stress", "caffeine", "coffee", "tea"],
+    "content": "Too much caffeine can make some people feel more shaky, restless, or anxious. If stress is already high, reducing caffeine may help."
+  },
+  {
+    "topic": "diet_stress_hydration",
+    "title": "Water and stress",
+    "category": "diet_stress",
+    "keywords": ["stress", "water", "hydration", "tired"],
+    "content": "Not drinking enough water can make headaches, tiredness, and poor focus worse. Keeping hydration simple and regular can help."
+  },
+  {
+    "topic": "diet_stress_simple_food",
+    "title": "Simple food ideas when stressed",
+    "category": "diet_stress",
+    "keywords": ["stress", "simple food", "easy meals"],
+    "content": "When stress is high, keep food simple: curd and fruit, eggs and toast, dal and rice, nuts and a banana, or soup with roti."
+  },
+  {
+    "topic": "diet_stress_snacks",
+    "title": "Snacks for stress support",
+    "category": "diet_stress",
+    "keywords": ["stress", "snacks", "food", "energy"],
+    "content": "Helpful snacks can include fruit with nuts, curd, roasted chana, or a small sandwich. Balanced snacks are often better than only sweet foods."
+  },
+  {
+    "topic": "diet_stress_no_appetite",
+    "title": "When stress reduces appetite",
+    "category": "diet_stress",
+    "keywords": ["stress", "no appetite", "not hungry"],
+    "content": "If stress lowers your appetite, start small with easy foods like curd, fruit, soup, toast, or a smoothie. Small meals are okay."
+  },
+  {
+    "topic": "diet_stress_overeating",
+    "title": "When stress leads to overeating",
+    "category": "diet_stress",
+    "keywords": ["stress", "overeating", "snacking", "binge"],
+    "content": "Stress can make overeating more likely. Regular meals, hydration, sleep, and reducing all-or-nothing dieting may help."
+  },
+  {
+    "topic": "diet_stress_realistic",
+    "title": "Realistic diet advice for stress",
+    "category": "diet_stress",
+    "keywords": ["stress", "diet", "realistic", "small steps"],
+    "content": "During stressful times, aim for good-enough food instead of perfect food. Eating something balanced is usually better than skipping meals."
+  },
+  {
+    "topic": "exercise_pcod_basics",
+    "title": "Exercise for PCOD",
+    "category": "exercise_pcod",
+    "keywords": ["exercise", "pcod", "walking", "strength training"],
+    "content": "For PCOD, try brisk walking for 30 minutes on most days and strength training 2 to 3 times per week. Yoga and stretching can also help, but consistency is more important than intensity."
+  },
+  {
+    "topic": "exercise_pcod_beginner",
+    "title": "Beginner exercise for PCOD",
+    "category": "exercise_pcod",
+    "keywords": ["pcod", "beginner", "start exercise", "new"],
+    "content": "If you are just starting, begin with 15 to 20 minutes of walking and simple bodyweight exercises. Consistency matters more than intensity."
+  },
+  {
+    "topic": "exercise_pcod_walking",
+    "title": "Walking for PCOD",
+    "category": "exercise_pcod",
+    "keywords": ["pcod", "walking", "cardio", "steps"],
+    "content": "Walking is a useful and simple exercise for PCOD. A daily brisk walk can support energy, routine, and weight management."
+  },
+  {
+    "topic": "exercise_pcod_strength",
+    "title": "Strength training for PCOD",
+    "category": "exercise_pcod",
+    "keywords": ["pcod", "strength", "weights", "gym"],
+    "content": "Strength training can support muscle health and overall fitness in PCOD. Two to three sessions a week is a practical starting point."
+  },
+  {
+    "topic": "exercise_pcod_home",
+    "title": "Home workout for PCOD",
+    "category": "exercise_pcod",
+    "keywords": ["pcod", "home workout", "exercise at home"],
+    "content": "At home, you can try walking in place, squats, glute bridges, wall push-ups, and stretching. Keep sessions simple so they are easier to repeat."
+  },
+  {
+    "topic": "exercise_pcod_yoga",
+    "title": "Yoga for PCOD",
+    "category": "exercise_pcod",
+    "keywords": ["pcod", "yoga", "stretch", "calm"],
+    "content": "Yoga can help with flexibility, body awareness, and stress reduction. It works well as part of a broader PCOD routine."
+  },
+  {
+    "topic": "exercise_pcod_low_energy",
+    "title": "Exercising when energy is low",
+    "category": "exercise_pcod",
+    "keywords": ["pcod", "low energy", "tired", "exercise"],
+    "content": "If energy is low, choose gentle movement like walking, stretching, or short beginner workouts. Starting small is still progress."
+  },
+  {
+    "topic": "exercise_pcod_realistic",
+    "title": "Realistic workout advice for PCOD",
+    "category": "exercise_pcod",
+    "keywords": ["pcod", "realistic", "workout", "easy start"],
+    "content": "You do not need a perfect workout plan. A repeatable routine with walking, strength work, and rest is often enough to make a difference."
+  },
+  {
+    "topic": "exercise_stress_basics",
+    "title": "Exercise for stress",
+    "category": "exercise_stress",
+    "keywords": ["exercise", "stress", "breathing", "yoga"],
+    "content": "For stress relief, start with light movement such as walking, deep breathing, neck and shoulder stretches, and beginner yoga. Gentle exercises are easier to continue regularly."
+  },
+  {
+    "topic": "exercise_stress_breathing",
+    "title": "Breathing exercises for stress",
+    "category": "exercise_stress",
+    "keywords": ["stress", "breathing", "calm", "panic"],
+    "content": "Breathing exercises can help slow the body down when stress is high. Keep it gentle and steady instead of forcing big breaths."
+  },
+  {
+    "topic": "exercise_stress_walking",
+    "title": "Walking for stress relief",
+    "category": "exercise_stress",
+    "keywords": ["stress", "walking", "outside", "calm"],
+    "content": "Walking is a simple way to reduce stress. Fresh air, sunlight, and movement can all help your body feel less tense."
+  },
+  {
+    "topic": "exercise_stress_stretching",
+    "title": "Stretching for stress",
+    "category": "exercise_stress",
+    "keywords": ["stress", "stretching", "neck", "shoulders"],
+    "content": "Stress often shows up as tight shoulders, jaw, and neck muscles. Gentle stretching can help your body loosen up."
+  },
+  {
+    "topic": "exercise_stress_yoga",
+    "title": "Yoga for stress relief",
+    "category": "exercise_stress",
+    "keywords": ["stress", "yoga", "relax", "mind"],
+    "content": "Yoga can support breathing, posture, and calming the nervous system. A beginner routine is enough to start."
+  },
+  {
+    "topic": "exercise_stress_short",
+    "title": "Short exercise when stressed",
+    "category": "exercise_stress",
+    "keywords": ["stress", "short workout", "quick", "5 minutes"],
+    "content": "Even five to ten minutes of movement can help when stress is high. Try walking, stretching, or light body movement."
+  },
+  {
+    "topic": "exercise_stress_low_energy",
+    "title": "Exercise when tired and stressed",
+    "category": "exercise_stress",
+    "keywords": ["stress", "tired", "low energy", "exercise"],
+    "content": "If you are tired and stressed, choose the smallest version of movement that feels possible, such as stretching for a few minutes or a short walk."
+  },
+  {
+    "topic": "exercise_stress_realistic",
+    "title": "Realistic exercise advice for stress",
+    "category": "exercise_stress",
+    "keywords": ["stress", "realistic", "exercise", "small steps"],
+    "content": "When stress is high, the best exercise is the one you can actually do. Small regular sessions are enough to begin."
+  },
+  {
+    "topic": "combined_support",
+    "title": "PCOD and stress together",
+    "category": "combined",
+    "keywords": ["pcod", "stress", "routine", "diet", "exercise"],
+    "content": "When PCOD and stress happen together, focus on a stable routine with regular meals, enough sleep, daily walking, and small stress-management habits like breathing exercises or journaling."
+  },
+  {
+    "topic": "combined_breakfast",
+    "title": "Breakfast when managing PCOD and stress",
+    "category": "combined",
+    "keywords": ["pcod", "stress", "breakfast", "morning"],
+    "content": "A breakfast with protein and fiber, such as eggs, oats, curd, paneer, or dal, can support steadier energy when you are managing both PCOD and stress."
+  },
+  {
+    "topic": "combined_evening",
+    "title": "Evening routine for PCOD and stress",
+    "category": "combined",
+    "keywords": ["pcod", "stress", "evening", "sleep"],
+    "content": "A simple evening routine can include lighter screen use, stretching, dinner on time, and a fixed sleep window. This can support both stress and hormonal routines."
+  },
+  {
+    "topic": "combined_cravings",
+    "title": "Managing cravings with PCOD and stress",
+    "category": "combined",
+    "keywords": ["pcod", "stress", "cravings", "snacks"],
+    "content": "Cravings can feel stronger when you are stressed, tired, or skipping meals. Balanced meals and planned snacks may help make things steadier."
+  },
+  {
+    "topic": "combined_day_plan",
+    "title": "Simple day plan for PCOD and stress",
+    "category": "combined",
+    "keywords": ["pcod", "stress", "day plan", "routine"],
+    "content": "A simple day plan can include breakfast with protein, one or two balanced meals, water, a walk, a short breathing break, and sleep on time."
+  },
+  {
+    "topic": "combined_reassurance",
+    "title": "Reassurance when both feel difficult",
+    "category": "combined",
+    "keywords": ["pcod", "stress", "worried", "hard"],
+    "content": "It is understandable to feel frustrated when stress and PCOD affect each other. Improvement usually comes from small repeatable habits rather than perfect days."
+  },
+  {
+    "topic": "website_help_overview",
+    "title": "How this website helps",
+    "category": "website_help",
+    "keywords": ["website", "help", "app", "platform", "features"],
+    "content": "This website helps by giving PCOD risk screening, a stress quiz, personalized diet suggestions, exercise guidance, and chatbot support for PCOD, stress, food, exercise, and periods-related questions. It is designed to give educational support and help users build healthier routines."
+  },
+  {
+    "topic": "website_help_dashboard",
+    "title": "What the dashboard shows",
+    "category": "website_help",
+    "keywords": ["dashboard", "website", "results", "overview"],
+    "content": "The dashboard helps users view their latest PCOD and stress results in one place so they can understand their recent health information more easily."
+  },
+  {
+    "topic": "website_help_pcod_test",
+    "title": "How PCOD risk screening helps",
+    "category": "website_help",
+    "keywords": ["pcod risk screening", "early risk assessment", "risk", "website"],
+    "content": "The PCOD risk screening helps estimate PCOD-related risk based on user inputs. It is designed for educational support and does not replace professional clinical care."
+  },
+  {
+    "topic": "website_help_stress_quiz",
+    "title": "How the stress quiz helps",
+    "category": "website_help",
+    "keywords": ["stress quiz", "stress level", "help"],
+    "content": "The stress quiz helps users understand whether their recent stress level may be low, medium, or high, so they can take practical steps to care for themselves."
+  },
+  {
+    "topic": "website_help_plans",
+    "title": "How diet and exercise plans help",
+    "category": "website_help",
+    "keywords": ["diet plan", "exercise plan", "website", "help"],
+    "content": "The diet and exercise sections give practical suggestions based on the user’s results. These are meant to support healthier daily habits."
+  },
+  {
+    "topic": "period_general_basics",
+    "title": "Basic information about periods",
+    "category": "period_general",
+    "keywords": ["period", "periods", "cycle", "menstrual", "normal cycle"],
+    "content": "A menstrual cycle can vary from person to person, but repeated major changes, very painful periods, or very irregular cycles should be checked by a doctor. Tracking dates, flow, and symptoms can be helpful."
+  },
+  {
+    "topic": "period_cycle_length",
+    "title": "Normal period cycle length",
+    "category": "period_general",
+    "keywords": ["period cycle", "normal cycle", "menstrual cycle", "how long"],
+    "content": "A period cycle length can vary, but if cycles are frequently very delayed, very irregular, or suddenly different from usual, it is a good idea to discuss it with a doctor."
+  },
+  {
+    "topic": "period_tracking",
+    "title": "Why tracking periods helps",
+    "category": "period_general",
+    "keywords": ["track periods", "cycle tracking", "dates", "flow"],
+    "content": "Tracking period dates, flow, pain, and symptoms can help you notice patterns and make it easier to explain changes during a doctor visit."
+  },
+  {
+    "topic": "period_stress_link",
+    "title": "Can stress affect periods",
+    "category": "period_general",
+    "keywords": ["stress", "periods", "cycle", "delayed"],
+    "content": "Stress can sometimes affect the menstrual cycle and make periods come later or feel different. If changes keep happening, it is worth getting medical advice."
+  },
+  {
+    "topic": "period_pain_general",
+    "title": "Period pain basics",
+    "category": "period_general",
+    "keywords": ["period pain", "cramps", "painful periods"],
+    "content": "Mild to moderate cramps can happen during periods, but severe pain that affects daily life should not be ignored. A doctor can help identify the cause."
+  },
+  {
+    "topic": "period_irregular_reasons",
+    "title": "Why periods may become irregular",
+    "category": "period_irregular",
+    "keywords": ["irregular periods", "late periods", "delayed", "missed period", "3 months"],
+    "content": "Irregular or delayed periods can happen due to stress, weight changes, hormonal imbalance, PCOD, changes in routine, or other medical causes. If periods are absent for a long time or keep becoming irregular, medical advice is important."
+  },
+  {
+    "topic": "period_absent_three_months",
+    "title": "No periods for three months",
+    "category": "period_irregular",
+    "keywords": ["3 months no periods", "period after 3 months", "missed for months"],
+    "content": "If you have not had a period for around three months, it is important to consult a gynecologist. Long gaps in periods should not be ignored because they may be linked to hormonal causes such as PCOD or other health issues."
+  },
+  {
+    "topic": "period_delayed_once",
+    "title": "A single delayed period",
+    "category": "period_irregular",
+    "keywords": ["delayed period", "late period", "missed once"],
+    "content": "A single delayed period can happen for many reasons, including stress, illness, travel, routine changes, or hormonal shifts. If delays keep repeating, it is a good idea to see a doctor."
+  },
+  {
+    "topic": "period_repeated_irregularity",
+    "title": "Repeated irregular periods",
+    "category": "period_irregular",
+    "keywords": ["repeated irregular", "irregular cycle", "again and again"],
+    "content": "Repeated irregular periods are worth checking medically, especially if they happen with acne, weight changes, excess hair growth, or other PCOD-related symptoms."
+  },
+  {
+    "topic": "period_pcod_link",
+    "title": "Irregular periods and PCOD",
+    "category": "period_general",
+    "keywords": ["pcod periods", "irregular cycle", "pcos period"],
+    "content": "Irregular periods are common in PCOD because hormone patterns can affect ovulation. If you already have PCOD symptoms, irregular periods are an important reason to consult a doctor for proper guidance."
+  },
+  {
+    "topic": "period_heavy_bleeding_help",
+    "title": "What to do for heavy period bleeding",
+    "category": "period_heavy",
+    "keywords": ["heavy bleeding", "high bleeding", "period flow", "too much bleeding"],
+    "content": "Heavy period bleeding should be taken seriously. Rest, drink enough fluids, and seek urgent medical care if bleeding is very heavy, you feel dizzy, weak, faint, or you are soaking pads very quickly."
+  },
+  {
+    "topic": "period_heavy_warning_signs",
+    "title": "Warning signs with heavy bleeding",
+    "category": "period_heavy",
+    "keywords": ["heavy bleeding", "dizzy", "weak", "faint"],
+    "content": "Please seek urgent medical help if heavy bleeding comes with dizziness, fainting, weakness, paleness, or soaking pads very quickly. These signs should not be ignored."
+  },
+  {
+    "topic": "period_heavy_possible_causes",
+    "title": "What heavy periods may be linked to",
+    "category": "period_heavy",
+    "keywords": ["heavy periods", "causes", "why so much bleeding"],
+    "content": "Heavy periods can happen for different reasons, including hormonal imbalance and other health conditions. A gynecologist can help identify the cause properly."
+  },
+  {
+    "topic": "period_heavy_rest",
+    "title": "Basic care during heavy periods",
+    "category": "period_heavy",
+    "keywords": ["heavy period", "rest", "fluids", "care"],
+    "content": "During heavy periods, rest, fluids, regular meals, and medical attention if bleeding is severe are important. Do not ignore weakness or dizziness."
+  },
+  {
+    "topic": "period_website_scope",
+    "title": "What the chatbot can do for period questions",
+    "category": "website_help",
+    "keywords": ["periods", "website", "chatbot", "help"],
+    "content": "The chatbot can give educational guidance about period-related concerns such as irregular periods, delayed periods, and heavy bleeding, but serious symptoms still need a doctor’s advice."
+  }
+]

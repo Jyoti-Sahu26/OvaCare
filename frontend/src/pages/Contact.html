@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Us | OvaCare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#ffe4ec;
+}
+
+/* NAVBAR */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:white;
+box-shadow:0 4px 10px rgba(0,0,0,0.05);
+flex-wrap:wrap;
+gap:12px;
+position:relative;
+z-index:1000;
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:#ff5f73;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+gap:24px;
+align-items:center;
+flex-wrap:wrap;
+margin:0;
+padding:0;
+}
+
+nav ul li{
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#1e8f83;
+}
+
+.login-btn{
+background:#1e8f83;
+color:white !important;
+padding:10px 20px;
+border-radius:8px;
+display:inline-block;
+}
+
+/* NAV DROPDOWN */
+.nav-dropdown{
+position:relative;
+}
+
+.dropdown-toggle{
+cursor:pointer;
+font-weight:500;
+color:#333;
+padding:8px 0;
+transition:0.3s;
+}
+
+.dropdown-toggle:hover{
+color:#1e8f83;
+}
+
+.dropdown-menu{
+position:absolute;
+top:42px;
+left:0;
+min-width:220px;
+background:white;
+border-radius:14px;
+box-shadow:0 12px 28px rgba(0,0,0,0.12);
+padding:10px;
+border:1px solid #eee;
+opacity:0;
+visibility:hidden;
+transform:translateY(10px);
+transition:0.25s ease;
+z-index:9999;
+}
+
+.nav-dropdown:hover .dropdown-menu{
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+}
+
+.dropdown-menu a{
+display:block;
+padding:12px 14px;
+border-radius:10px;
+color:#333;
+font-weight:500;
+white-space:nowrap;
+}
+
+.dropdown-menu a:hover{
+background:#eef9f8;
+color:#1e8f83;
+}
+
+/* PROFILE */
+.profile-wrapper{
+position:relative;
+}
+
+.profile-box{
+display:flex;
+align-items:center;
+gap:12px;
+padding:10px 16px;
+border-radius:40px;
+background:#f2f2f2;
+border:2px solid #ddd;
+cursor:pointer;
+transition:0.3s;
+min-width:170px;
+justify-content:center;
+}
+
+.profile-box:hover{
+background:#eef9f8;
+border-color:#1e8f83;
+}
+
+.avatar{
+width:42px;
+height:42px;
+border-radius:50%;
+background:#1e8f83;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:600;
+font-size:18px;
+flex-shrink:0;
+}
+
+.profile-name{
+font-weight:600;
+color:#222;
+white-space:nowrap;
+}
+
+.profile-dropdown{
+position:absolute;
+right:0;
+top:62px;
+width:280px;
+background:white;
+border-radius:20px;
+box-shadow:0 12px 30px rgba(0,0,0,0.18);
+display:none;
+overflow:hidden;
+z-index:9999;
+border:1px solid #eee;
+}
+
+.profile-header{
+text-align:center;
+padding:22px 20px;
+background:#f7f7f7;
+}
+
+.profile-header .email-text{
+font-size:13px;
+color:#666;
+margin-bottom:14px;
+word-break:break-word;
+}
+
+.big-avatar{
+width:78px;
+height:78px;
+border-radius:50%;
+background:#1e8f83;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+font-weight:600;
+margin:0 auto 12px;
+}
+
+.profile-header h3{
+font-size:18px;
+margin-bottom:5px;
+color:#222;
+}
+
+.profile-header p{
+font-size:13px;
+color:#666;
+}
+
+.profile-actions{
+display:flex;
+flex-direction:column;
+padding:10px;
+}
+
+.profile-actions a{
+padding:12px 14px;
+border-radius:10px;
+color:#333;
+transition:0.3s;
+display:block;
+}
+
+.profile-actions a:hover{
+background:#eef9f8;
+color:#1e8f83;
+}
+
+/* HEADER */
+.header{
+background:linear-gradient(120deg,#3aafa9,#2b7a78);
+color:white;
+text-align:center;
+padding:80px 20px;
+}
+
+.header h1{
+font-size:42px;
+font-family:'Playfair Display',serif;
+margin-bottom:10px;
+}
+
+.header p{
+font-size:18px;
+max-width:700px;
+margin:auto;
+line-height:1.7;
+}
+
+/* FLASH */
+.flash-box{
+width:80%;
+max-width:900px;
+margin:25px auto 0;
+background:#fff3f4;
+color:#b00020;
+border:1px solid #f3b3bb;
+padding:12px 16px;
+border-radius:10px;
+font-size:14px;
+box-shadow:0 6px 16px rgba(0,0,0,0.05);
+}
+
+/* CONTACT SECTION */
+.contact-container{
+padding:60px 10%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+animation:fadeIn 1s ease;
+}
+
+/* FORM */
+form{
+background:white;
+padding:32px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.form-title{
+font-size:28px;
+font-family:'Playfair Display',serif;
+color:#2b7a78;
+margin-bottom:10px;
+}
+
+.form-subtitle{
+color:#666;
+margin-bottom:25px;
+line-height:1.7;
+font-size:15px;
+}
+
+label{
+font-weight:600;
+color:#222;
+display:block;
+margin-bottom:8px;
+}
+
+input, textarea{
+width:100%;
+padding:13px 14px;
+margin:0 0 18px;
+border-radius:10px;
+border:1px solid #d6d6d6;
+font-size:15px;
+outline:none;
+transition:0.3s;
+}
+
+input:focus, textarea:focus{
+border-color:#3aafa9;
+box-shadow:0 0 0 3px rgba(58,175,169,0.12);
+}
+
+textarea{
+resize:vertical;
+min-height:130px;
+}
+
+button{
+background:#3aafa9;
+color:white;
+border:none;
+padding:13px 22px;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+font-weight:600;
+}
+
+button:hover{
+background:#2b7a78;
+transform:translateY(-2px);
+}
+
+/* INFO CARD */
+.info{
+background:white;
+padding:32px;
+border-radius:18px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.info h2{
+font-size:28px;
+font-family:'Playfair Display',serif;
+color:#2b7a78;
+margin-bottom:14px;
+}
+
+.info-intro{
+color:#666;
+line-height:1.7;
+margin-bottom:24px;
+font-size:15px;
+}
+
+.info-box{
+background:#f8fcfc;
+border-left:5px solid #3aafa9;
+padding:16px 18px;
+border-radius:12px;
+margin-bottom:16px;
+}
+
+.info-box h3{
+color:#2b7a78;
+margin-bottom:6px;
+font-size:18px;
+}
+
+.info-box p{
+color:#333;
+line-height:1.7;
+font-size:15px;
+}
+
+/* FOOTER */
+footer{
+background:#1e8f83;;
+color:white;
+text-align:center;
+padding:22px;
+margin-top:30px;
+}
+
+footer p{
+font-size:14px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* MOBILE */
+@media(max-width:900px){
+nav{
+justify-content:center;
+padding:20px;
+}
+
+.logo{
+width:100%;
+text-align:center;
+margin-bottom:8px;
+}
+
+nav ul{
+justify-content:center;
+}
+
+.dropdown-menu{
+left:50%;
+transform:translateX(-50%) translateY(10px);
+}
+
+.nav-dropdown:hover .dropdown-menu{
+transform:translateX(-50%) translateY(0);
+}
+
+.profile-dropdown{
+right:auto;
+left:50%;
+transform:translateX(-50%);
+width:260px;
+}
+
+.contact-container{
+grid-template-columns:1fr;
+padding:40px 20px;
+}
+
+.header h1{
+font-size:30px;
+}
+
+.header p{
+font-size:16px;
+}
+
+.flash-box{
+width:92%;
+}
+}
+</style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ovacare-motion.css') }}">
+</head>
+
+<body>
+
+<nav>
+<div class="logo">💖 OvaCare</div>
+<ul>
+<li><a href="{{ url_for('home') }}">Home</a></li>
+<li><a href="{{ url_for('about') }}">About</a></li>
+
+{% if session.get("user_id") %}
+
+<li class="nav-dropdown">
+    <div class="dropdown-toggle">Test</div>
+    <div class="dropdown-menu">
+        <a href="{{ url_for('stress_quiz') }}"><i class="fa-solid fa-brain"></i> Stress Quiz</a>
+        <a href="{{ url_for('pcod_test') }}"><i class="fa-solid fa-heart-pulse"></i> PCOD Risk Screening</a>
+        <a href="{{ url_for('bmi') }}"><i class="fa-solid fa-calculator"></i> BMI Calculator</a>
+    </div>
+</li>
+
+<li class="nav-dropdown">
+    <div class="dropdown-toggle">Plan</div>
+    <div class="dropdown-menu">
+        <a href="{{ url_for('diet') }}"><i class="fa-solid fa-utensils"></i> Diet Plan</a>
+        <a href="{{ url_for('exercise') }}"><i class="fa-solid fa-dumbbell"></i> Exercise Plan</a>
+    </div>
+</li>
+
+<li class="nav-dropdown">
+    <div class="dropdown-toggle">Results</div>
+    <div class="dropdown-menu">
+        <a href="{{ url_for('latest_stress_result') }}"><i class="fa-solid fa-file-waveform"></i> Stress Result</a>
+        <a href="{{ url_for('latest_pcod_result') }}"><i class="fa-solid fa-notes-medical"></i> PCOD Risk Result</a>
+    </div>
+</li>
+
+<li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
+<li><a href="{{ url_for('faq') }}">FAQ</a></li>
+<li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+<li class="profile-wrapper">
+    <div class="profile-box" onclick="toggleProfileMenu()">
+        <div class="avatar">
+            {{ (session.get('user_name') or 'U')[0] | upper }}
+        </div>
+        <span class="profile-name">{{ session.get('user_name') }}</span>
+    </div>
+
+    <div class="profile-dropdown" id="profileMenu">
+        <div class="profile-header">
+            <div class="email-text">{{ session.get('user_email', 'your@email.com') }}</div>
+            <div class="big-avatar">
+                {{ (session.get('user_name') or 'U')[0] | upper }}
+            </div>
+            <h3>{{ session.get('user_name') }}</h3>
+            <p>Your OvaCare account</p>
+        </div>
+
+        <div class="profile-actions">
+
+    <!-- 🔔 NOTIFICATIONS -->
+    <div onclick="toggleNotif()" style="cursor:pointer; display:flex; justify-content:space-between; padding:10px;">
+        
+        <span><i class="fa-solid fa-bell"></i> Notifications</span>
+
+        {% if unread_count and unread_count > 0 %}
+        <span style="
+            background:red;
+            color:white;
+            font-size:10px;
+            padding:3px 7px;
+            border-radius:50%;
+        ">
+            {{ unread_count }}
+        </span>
+        {% endif %}
+
+    </div>
+
+    <div id="notifSection" style="display:none; padding:10px;">
+
+        {% if notifications %}
+            {% for n in notifications[:5] %}
+                <div style="background:#fff3f5; padding:10px; margin-bottom:8px; border-radius:10px;">
+                    <strong>{{ n[1] }}</strong>
+                    <p style="font-size:12px; margin:0;">{{ n[2] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No notifications</p>
+        {% endif %}
+
+        <div style="text-align:right;">
+            <a href="{{ url_for('mark_notifications_read_route') }}">Mark all as read</a>
+        </div>
+
+    </div>
+
+    <!-- 👤 MENU -->
+    <a href="{{ url_for('profile') }}">
+        <i class="fa-solid fa-user"></i> My Profile
+    </a>
+
+    <a href="{{ url_for('dashboard') }}">
+        <i class="fa-solid fa-chart-line"></i> Dashboard
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+
+</div>
+    </div>
+</li>
+
+{% else %}
+
+<li class="nav-dropdown">
+    <div class="dropdown-toggle">Test</div>
+    <div class="dropdown-menu">
+        <a href="{{ url_for('stress_quiz') }}"><i class="fa-solid fa-brain"></i> Stress Quiz</a>
+        <a href="{{ url_for('pcod_test') }}"><i class="fa-solid fa-heart-pulse"></i> PCOD Risk Screening</a>
+        <a href="{{ url_for('login') }}"><i class="fa-solid fa-calculator"></i> BMI Calculator</a>
+    </div>
+</li>
+
+<li class="nav-dropdown">
+    <div class="dropdown-toggle">Plan</div>
+    <div class="dropdown-menu">
+        <a href="{{ url_for('diet') }}"><i class="fa-solid fa-utensils"></i> Diet Plan</a>
+        <a href="{{ url_for('exercise') }}"><i class="fa-solid fa-dumbbell"></i> Exercise Plan</a>
+    </div>
+</li>
+
+<li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
+<li><a href="{{ url_for('faq') }}">FAQ</a></li>
+<li><a href="{{ url_for('contact') }}">Contact</a></li>
+<li><a href="{{ url_for('login') }}" class="login-btn">Login</a></li>
+<li><a href="{{ url_for('register') }}" class="login-btn">Register</a></li>
+
+{% endif %}
+</ul>
+</nav>
+
+<section class="header">
+<h1>Contact Us</h1>
+<p>
+Have questions, feedback, or suggestions? Reach out to us anytime and our team will be happy to help.
+</p>
+</section>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <div>{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<section class="contact-container">
+
+<form method="post" action="{{ url_for('contact') }}">
+    <div class="form-title">Send Us a Message</div>
+    <div class="form-subtitle">
+        Fill in your details below. We value your feedback and will use it to improve OvaCare.
+    </div>
+
+    <label>Name</label>
+    <input type="text" name="name" placeholder="Enter your name" required>
+
+    <label>Email</label>
+    <input type="email" name="email" placeholder="Enter your email" required>
+
+    <label>Subject</label>
+    <input type="text" name="subject" placeholder="Enter subject" required>
+
+    <label>Message</label>
+    <textarea name="message" rows="5" placeholder="Write your message" required></textarea>
+
+    <button type="submit">Send Message</button>
+</form>
+
+<div class="info">
+    <h2>Get in Touch</h2>
+    <p class="info-intro">
+        OvaCare is designed to support awareness, self-tracking, and wellness guidance for PCOD and stress management.
+    </p>
+
+    <div class="info-box">
+        <h3>Email</h3>
+        <p>ovacare123@gmail.com</p>
+    </div>
+
+    <div class="info-box">
+        <h3>Phone</h3>
+        <p>+91 9324472210</p>
+    </div>
+
+    <div class="info-box">
+        <h3>Address</h3>
+        <p>
+            OvaCare Health Support Center<br>
+            Mumbai, India
+        </p>
+    </div>
+
+    <div class="info-box">
+        <h3>Support Note</h3>
+        <p>
+            Our team is dedicated to spreading awareness about PCOD, stress management, and helping women understand their health better.
+        </p>
+    </div>
+</div>
+
+</section>
+
+<footer>
+<p>OvaCare | PCOD Stress Detection & Prevention © 2026</p>
+</footer>
+
+<script>
+function toggleProfileMenu(){
+    let menu=document.getElementById("profileMenu");
+    menu.style.display=(menu.style.display==="block")?"none":"block";
+}
+
+document.addEventListener("click",function(e){
+    let wrapper=document.querySelector(".profile-wrapper");
+    let menu=document.getElementById("profileMenu");
+
+    if(wrapper && !wrapper.contains(e.target)){
+        menu.style.display="none";
+    }
+});
+</script>
+
+<script>
+function toggleNotif() {
+    var box = document.getElementById("notifSection");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+</script>
+
+    <script src="{{ url_for('static', filename='js/ovacare-motion.js') }}" defer></script>
+</body>
+</html>

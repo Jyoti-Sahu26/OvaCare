@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OvaCare | PCOD Risk Screening Result</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+         body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: rgba(247, 220, 238, 0.88); /* adjust 0.8–0.9 */
+}
+
+        body{
+            min-height:100vh;
+            background-image:url("/static/images/pcod_test-bg.png");
+            background-repeat:no-repeat;
+            background-position:center -120px;
+            background-size: cover;
+            
+            
+        }
+
+        /* NAVBAR */
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 80px;
+            background:white;
+            box-shadow:0 4px 10px rgba(0,0,0,0.05);
+            flex-wrap:wrap;
+            gap:12px;
+            position:relative;
+            z-index:1000;
+        }
+
+        .logo{
+            font-size:26px;
+            font-weight:700;
+            color:#ff5f73;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:24px;
+            align-items:center;
+            flex-wrap:wrap;
+            margin:0;
+            padding:0;
+        }
+
+        nav ul li{
+            list-style:none;
+        }
+
+        nav a{
+            text-decoration:none;
+            color:#333;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#1e8f83;
+        }
+
+        .login-btn{
+            background:#1e8f83;
+            color:white !important;
+            padding:10px 20px;
+            border-radius:8px;
+            display:inline-block;
+        }
+
+        /* NAV DROPDOWN */
+        .nav-dropdown{
+            position:relative;
+        }
+
+        .dropdown-toggle{
+            cursor:pointer;
+            font-weight:500;
+            color:#333;
+            padding:8px 0;
+            transition:0.3s;
+        }
+
+        .dropdown-toggle:hover{
+            color:#1e8f83;
+        }
+
+        .dropdown-menu{
+            position:absolute;
+            top:42px;
+            left:0;
+            min-width:220px;
+            background:white;
+            border-radius:14px;
+            box-shadow:0 12px 28px rgba(0,0,0,0.12);
+            padding:10px;
+            border:1px solid #eee;
+            opacity:0;
+            visibility:hidden;
+            transform:translateY(10px);
+            transition:0.25s ease;
+            z-index:9999;
+        }
+
+        .nav-dropdown:hover .dropdown-menu{
+            opacity:1;
+            visibility:visible;
+            transform:translateY(0);
+        }
+
+        .dropdown-menu a{
+            display:block;
+            padding:12px 14px;
+            border-radius:10px;
+            color:#333;
+            font-weight:500;
+            white-space:nowrap;
+        }
+
+        .dropdown-menu a:hover{
+            background:#eef9f8;
+            color:#1e8f83;
+        }
+
+        /* PROFILE */
+        .profile-wrapper{
+            position:relative;
+        }
+
+        .profile-box{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:10px 16px;
+            border-radius:40px;
+            background:#f2f2f2;
+            border:2px solid #ddd;
+            cursor:pointer;
+            transition:0.3s;
+            min-width:170px;
+            justify-content:center;
+        }
+
+        .profile-box:hover{
+            background:#eef9f8;
+            border-color:#1e8f83;
+        }
+
+        .avatar{
+            width:42px;
+            height:42px;
+            border-radius:50%;
+            background:#1e8f83;
+            color:white;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:600;
+            font-size:18px;
+            flex-shrink:0;
+        }
+
+        .profile-name{
+            font-weight:600;
+            color:#222;
+            white-space:nowrap;
+        }
+
+        .profile-dropdown{
+            position:absolute;
+            right:0;
+            top:62px;
+            width:280px;
+            background:white;
+            border-radius:20px;
+            box-shadow:0 12px 30px rgba(0,0,0,0.18);
+            display:none;
+            overflow:hidden;
+            z-index:9999;
+            border:1px solid #eee;
+        }
+
+         .profile-header{
+            text-align:center;
+            padding:22px 20px;
+            background:#f7f7f7;
+        }
+
+        .email-text{
+            font-size:0.85rem;
+            color:#777;
+            margin-bottom:14px;
+            word-break:break-word;
+        }
+
+         .big-avatar{
+            width:78px;
+            height:78px;
+            border-radius:50%;
+            background:#1e8f83;
+            color:white;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:30px;
+            font-weight:600;
+            margin:0 auto 12px;
+        }
+
+          .profile-header h3{
+            font-size:18px;
+            margin-bottom:5px;
+            color:#222;
+        }
+
+        .profile-header p{
+            font-size:13px;
+            color:#666;
+        }
+
+        .profile-actions{
+            display:flex;
+            flex-direction:column;
+            padding:10px;
+        }
+
+        .profile-actions a{
+            padding:12px 14px;
+            border-radius:10px;
+            color:#333;
+            transition:0.3s;
+            display:block;
+        }
+
+        .profile-actions a:hover{
+            background:#eef9f8;
+            color:#1e8f83;
+        }
+
+        /* PAGE */
+        .page-wrapper{
+            max-width:1200px;
+            margin:0 auto;
+            padding:48px 20px 60px;
+        }
+
+        .page-header{
+            text-align:center;
+            margin-bottom:34px;
+        }
+
+        .page-header h1{
+            font-size:3rem;
+            color:#1e8f83;
+            margin-bottom:14px;
+            font-family:'Playfair Display', serif;
+        }
+
+        .page-header p{
+            font-size:1.08rem;
+            color:#555;
+            line-height:1.8;
+            max-width:780px;
+            margin:auto;
+        }
+
+        .result-card{
+            background:#1e8f83;
+            border-radius:28px;
+            padding:40px;
+            box-shadow:0 14px 35px rgba(0,0,0,0.08);
+            border:1px solid #f1e6ea;
+        }
+
+        .top-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+            margin-bottom:30px;
+        }
+
+        .status-box{
+            background:#f8fcfc;
+            border:1px solid #dcefee;
+            border-radius:18px;
+            padding:24px;
+            text-align:center;
+        }
+
+        .status-box h3{
+            color:#1f9d94;
+            font-size:1.1rem;
+            margin-bottom:8px;
+        }
+
+        .status-box p{
+            font-size:1.35rem;
+            font-weight:700;
+            color:#222;
+        }
+
+        .main-result{
+            background:linear-gradient(135deg,#fff8fa,#ffffff);
+            border:1px solid #f2dde5;
+            border-radius:24px;
+            padding:34px 28px;
+            text-align:center;
+            margin-bottom:28px;
+        }
+
+        .main-result h2{
+            color:#ef5b7a;
+            font-size:2.1rem;
+            margin-bottom:16px;
+        }
+
+        .score-ring-wrapper{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin:25px 0 20px;
+        }
+
+        .score-ring{
+            width:220px;
+            height:220px;
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            position:relative;
+            background:
+                conic-gradient(#1f9d94 calc(var(--percent) * 1%), #e9f4f3 0);
+        }
+
+        .score-ring::before{
+            content:"";
+            position:absolute;
+            width:160px;
+            height:160px;
+            border-radius:50%;
+            background:white;
+            box-shadow:inset 0 0 10px rgba(0,0,0,0.04);
+        }
+
+        .score-content{
+            position:relative;
+            z-index:2;
+            text-align:center;
+        }
+
+        .score-number{
+            font-size:2.4rem;
+            font-weight:700;
+            color:#1f9d94;
+        }
+
+        .score-label{
+            font-size:0.95rem;
+            color:#666;
+            margin-top:4px;
+        }
+
+        .risk-badge{
+            display:inline-block;
+            margin-top:18px;
+            padding:12px 22px;
+            border-radius:999px;
+            font-weight:700;
+            font-size:1rem;
+            color:white;
+        }
+
+        .badge-low{
+            background:#2e8b57;
+        }
+
+        .badge-medium{
+            background:#f0a43a;
+        }
+
+        .badge-high{
+            background:#ef5b7a;
+        }
+
+        .mini-tags{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:12px;
+            margin-top:18px;
+        }
+
+        .tag{
+            display:inline-block;
+            padding:10px 18px;
+            border-radius:999px;
+            background:#eef9f8;
+            color:#1f9d94;
+            font-weight:600;
+            font-size:0.95rem;
+            border:1px solid #d6ecea;
+        }
+
+        .info-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:22px;
+            margin-top:24px;
+        }
+
+        .info-card{
+            background:#fff;
+            border:1px solid #ececec;
+            border-radius:20px;
+            padding:26px;
+            box-shadow:0 5px 16px rgba(0,0,0,0.04);
+        }
+
+        .info-card h3{
+            color:#1f9d94;
+            font-size:1.5rem;
+            margin-bottom:14px;
+        }
+
+        .info-card p{
+            color:#444;
+            line-height:1.8;
+        }
+
+        .info-card ul{
+            list-style:none;
+            margin-top:8px;
+        }
+
+        .info-card li{
+            background:#f8fcfc;
+            border-left:4px solid #1f9d94;
+            padding:12px 14px;
+            border-radius:10px;
+            margin-bottom:10px;
+            color:#333;
+            line-height:1.6;
+        }
+
+        .note-card{
+            margin-top:22px;
+            background:linear-gradient(135deg,#fff8fa,#ffffff);
+            border:1px solid #f2dde5;
+            border-radius:20px;
+            padding:26px;
+            box-shadow:0 5px 16px rgba(0,0,0,0.04);
+        }
+
+        .note-card h3{
+            color:#ef5b7a;
+            font-size:1.6rem;
+            margin-bottom:14px;
+        }
+
+        .note-card p{
+            color:#444;
+            line-height:1.8;
+            margin-bottom:14px;
+        }
+
+        .note-card ul{
+            list-style:none;
+            margin-top:10px;
+        }
+
+        .note-card li{
+            background:#fff;
+            border-left:4px solid #ef5b7a;
+            padding:12px 14px;
+            border-radius:10px;
+            margin-bottom:10px;
+            line-height:1.6;
+            color:#333;
+        }
+
+        .warning-box{
+            margin-top:22px;
+            background:#fff7e8;
+            border-left:5px solid #f0a43a;
+            padding:18px 20px;
+            border-radius:12px;
+            color:#7a5a12;
+            line-height:1.7;
+        }
+
+        .button-row{
+            display:flex;
+            justify-content:center;
+            gap:16px;
+            flex-wrap:wrap;
+            margin-top:32px;
+        }
+
+        .btn{
+            display:inline-block;
+            text-decoration:none;
+            padding:14px 24px;
+            border-radius:12px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn-primary{
+           background:#fff;
+            color:#1f9d94;
+            border:2px solid #1f9d94;
+        }
+
+        .btn-primary:hover{
+             background:#1f9d94;
+            color:#fff;
+        }
+
+        .btn-secondary{
+            background:#fff;
+            color:#1f9d94;
+            border:2px solid #1f9d94;
+        }
+
+        .btn-secondary:hover{
+            background:#1f9d94;
+            color:#fff;
+        }
+
+        @media(max-width:900px){
+            nav{
+                justify-content:center;
+                padding:20px;
+            }
+
+            nav ul{
+                justify-content:center;
+            }
+
+            .page-header h1{
+                font-size:2.3rem;
+            }
+
+            .top-grid,
+            .info-grid{
+                grid-template-columns:1fr;
+            }
+
+            .result-card{
+                padding:24px;
+            }
+        }
+
+        @media(max-width:600px){
+            .score-ring{
+                width:180px;
+                height:180px;
+            }
+
+            .score-ring::before{
+                width:130px;
+                height:130px;
+            }
+
+            .score-number{
+                font-size:2rem;
+            }
+
+            .page-header h1{
+                font-size:1.9rem;
+            }
+
+            .main-result h2{
+                font-size:1.7rem;
+            }
+
+            .profile-name{
+                display:none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ovacare-motion.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">💖 OvaCare</div>
+    <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+
+        {% if session.get("user_id") %}
+
+        <li class="nav-dropdown">
+            <div class="dropdown-toggle">Test</div>
+            <div class="dropdown-menu">
+                <a href="{{ url_for('stress_quiz') }}"><i class="fa-solid fa-brain"></i> Stress Quiz</a>
+                <a href="{{ url_for('pcod_test') }}"><i class="fa-solid fa-heart-pulse"></i> PCOD Risk Screening</a>
+                <a href="{{ url_for('bmi') }}"><i class="fa-solid fa-calculator"></i> BMI Calculator</a>
+            </div>
+        </li>
+
+        <li class="nav-dropdown">
+            <div class="dropdown-toggle">Plan</div>
+            <div class="dropdown-menu">
+                <a href="{{ url_for('diet') }}"><i class="fa-solid fa-utensils"></i> Diet Plan</a>
+                <a href="{{ url_for('exercise') }}"><i class="fa-solid fa-dumbbell"></i> Exercise Plan</a>
+            </div>
+        </li>
+
+        <li class="nav-dropdown">
+            <div class="dropdown-toggle">Results</div>
+            <div class="dropdown-menu">
+                <a href="{{ url_for('latest_stress_result') }}"><i class="fa-solid fa-file-waveform"></i> Stress Result</a>
+                <a href="{{ url_for('latest_pcod_result') }}"><i class="fa-solid fa-notes-medical"></i> PCOD Risk Result</a>
+            </div>
+        </li>
+
+        <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
+        <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+        <li class="profile-wrapper">
+            <div class="profile-box" onclick="toggleProfileMenu()">
+                <div class="avatar">
+                    {{ (session.get('user_name') or 'U')[0] | upper }}
+                </div>
+                <span class="profile-name">{{ session.get('user_name') }}</span>
+            </div>
+
+            <div class="profile-dropdown" id="profileMenu">
+                <div class="profile-header">
+                    <div class="email-text">{{ session.get('user_email', 'your@email.com') }}</div>
+                    <div class="big-avatar">
+                        {{ (session.get('user_name') or 'U')[0] | upper }}
+                    </div>
+                    <h3>{{ session.get('user_name') }}</h3>
+                    <p>Your OvaCare account</p>
+                </div>
+
+                <div class="profile-actions">
+
+    <!-- 🔔 NOTIFICATIONS -->
+    <div onclick="toggleNotif()" style="cursor:pointer; display:flex; justify-content:space-between; padding:10px;">
+        
+        <span><i class="fa-solid fa-bell"></i> Notifications</span>
+
+        {% if unread_count and unread_count > 0 %}
+        <span style="
+            background:red;
+            color:white;
+            font-size:10px;
+            padding:3px 7px;
+            border-radius:50%;
+        ">
+            {{ unread_count }}
+        </span>
+        {% endif %}
+
+    </div>
+
+    <div id="notifSection" style="display:none; padding:10px;">
+
+        {% if notifications %}
+            {% for n in notifications[:5] %}
+                <div style="background:#fff3f5; padding:10px; margin-bottom:8px; border-radius:10px;">
+                    <strong>{{ n[1] }}</strong>
+                    <p style="font-size:12px; margin:0;">{{ n[2] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No notifications</p>
+        {% endif %}
+
+        <div style="text-align:right;">
+            <a href="{{ url_for('mark_notifications_read_route') }}">Mark all as read</a>
+        </div>
+
+    </div>
+
+    <!-- 👤 MENU -->
+    <a href="{{ url_for('profile') }}">
+        <i class="fa-solid fa-user"></i> My Profile
+    </a>
+
+    <a href="{{ url_for('dashboard') }}">
+        <i class="fa-solid fa-chart-line"></i> Dashboard
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+
+</div>
+            </div>
+        </li>
+
+        {% else %}
+
+        <li class="nav-dropdown">
+            <div class="dropdown-toggle">Test</div>
+            <div class="dropdown-menu">
+                <a href="{{ url_for('stress_quiz') }}"><i class="fa-solid fa-brain"></i> Stress Quiz</a>
+                <a href="{{ url_for('pcod_test') }}"><i class="fa-solid fa-heart-pulse"></i> PCOD Risk Screening</a>
+                <a href="{{ url_for('login') }}"><i class="fa-solid fa-calculator"></i> BMI Calculator</a>
+            </div>
+        </li>
+
+        <li class="nav-dropdown">
+            <div class="dropdown-toggle">Plan</div>
+            <div class="dropdown-menu">
+                <a href="{{ url_for('diet') }}"><i class="fa-solid fa-utensils"></i> Diet Plan</a>
+                <a href="{{ url_for('exercise') }}"><i class="fa-solid fa-dumbbell"></i> Exercise Plan</a>
+            </div>
+        </li>
+
+        <li class="nav-dropdown">
+            <div class="dropdown-toggle">Results</div>
+            <div class="dropdown-menu">
+                <a href="{{ url_for('latest_stress_result') }}"><i class="fa-solid fa-file-waveform"></i> Stress Result</a>
+                <a href="{{ url_for('latest_pcod_result') }}"><i class="fa-solid fa-notes-medical"></i> PCOD Risk Result</a>
+            </div>
+        </li>
+
+        <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
+        <li><a href="{{ url_for('login') }}" class="login-btn">Login</a></li>
+        <li><a href="{{ url_for('register') }}" class="login-btn">Register</a></li>
+
+        {% endif %}
+    </ul>
+</nav>
+
+<div class="page-wrapper">
+    {% set display_risk_level = risk_level if risk_level is defined else result %}
+    {% set display_risk_score = risk_score if risk_score is defined else probability %}
+    <div class="page-header">
+        <h1>Early PCOD Risk Screening Result</h1>
+        <p>
+            This result is based on your latest symptom, lifestyle, BMI, and cycle-related inputs.
+            It estimates PCOD-related risk and supports safer next-step planning.
+        </p>
+    </div>
+
+    <div class="result-card">
+        <div class="top-grid">
+            <div class="status-box">
+                <h3>Risk Level</h3>
+                <p>{{ display_risk_level|replace(' of PCOD', '') }}</p>
+            </div>
+
+            <div class="status-box">
+                <h3>Estimated PCOD Risk Score</h3>
+                <p>{{ display_risk_score }}%</p>
+            </div>
+        </div>
+
+        {% set ring_percent = display_risk_score|float %}
+        {% if ring_percent > 100 %}
+            {% set ring_percent = 100 %}
+        {% endif %}
+        {% if ring_percent < 0 %}
+            {% set ring_percent = 0 %}
+        {% endif %}
+
+        <div class="main-result">
+            <h2>Early Risk Assessment</h2>
+
+            <div class="score-ring-wrapper">
+                <div class="score-ring" style="--percent: {{ ring_percent }};">
+                    <div class="score-content">
+                        <div class="score-number">{{ ring_percent|round(0)|int }}%</div>
+                        <div class="score-label">Estimated Risk Score</div>
+                    </div>
+                </div>
+            </div>
+
+            {% if "Low" in display_risk_level %}
+                <div class="risk-badge badge-low">Low Risk</div>
+            {% elif "Moderate" in display_risk_level %}
+                <div class="risk-badge badge-medium">Moderate Risk</div>
+            {% else %}
+                <div class="risk-badge badge-high">High Risk</div>
+            {% endif %}
+
+            <div class="mini-tags">
+                {% if stress_level %}
+                    <div class="tag">Stress Considered: {{ stress_level }}</div>
+                {% endif %}
+
+                {% if "High" in display_risk_level %}
+                    <div class="tag">Needs Extra Attention</div>
+                {% elif "Low" in display_risk_level %}
+                    <div class="tag">Healthy Signs</div>
+                {% else %}
+                    <div class="tag">Assessment Available</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Safe Screening Message</h3>
+                <p>{{ screening_message if screening_message is defined else "Your responses have been reviewed as an early PCOD risk screening, not as a clinical decision." }}</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Possible Risk Factors</h3>
+                <ul>
+                    {% for item in risk_factors|default([], true) %}
+                        <li>{{ item }}</li>
+                    {% else %}
+                        <li>No risk-factor explanation is available for this saved result.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Protective Factors</h3>
+                <ul>
+                    {% for item in protective_factors|default([], true) %}
+                        <li>{{ item }}</li>
+                    {% else %}
+                        <li>No protective-factor explanation is available for this saved result.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Clinical Safety Flags</h3>
+                <ul>
+                    {% if clinical_flags is defined and clinical_flags %}
+                        <li>Medical consultation is recommended based on your symptom pattern.</li>
+                        {% for item in clinical_flags %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No urgent clinical safety flags were identified from the submitted responses.</li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Recommended Next Steps</h3>
+                <ul>
+                    {% for item in recommended_next_steps|default(suggestions, true) %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Lifestyle Recommendations</h3>
+                <ul>
+                    <li>Check your personalized Diet Plan.</li>
+                    <li>Open your Exercise Plan.</li>
+                    <li>Track risk screening history on the Dashboard.</li>
+                    <li>Repeat your Stress Quiz weekly.</li>
+                    <li>Repeat your PCOD risk screening monthly.</li>
+                </ul>
+            </div>
+        </div>
+
+        {% if stress_accuracy_note %}
+        <div class="note-card">
+            <h3>Project Note</h3>
+            <p>{{ stress_accuracy_note }}</p>
+            <ul>
+                <li>This result is for educational and early-awareness support.</li>
+                <li>Stress is used as a supportive factor in your project workflow.</li>
+                <li>Clinical decisions require professional evaluation.</li>
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="warning-box">
+            <strong>Medical Disclaimer</strong><br>
+            {{ disclaimer if disclaimer is defined else "This tool provides early PCOD risk screening based on symptoms and lifestyle patterns. It is not a medical diagnosis. Please consult a qualified gynecologist or healthcare professional for confirmation." }}
+        </div>
+
+        <div class="button-row">
+            <a href="{{ url_for('pcod_test') }}" class="btn btn-primary">Screen Again</a>
+            <a href="{{ url_for('diet') }}" class="btn btn-secondary">View Diet Plan</a>
+            <a href="{{ url_for('exercise') }}" class="btn btn-secondary">View Exercise Plan</a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Go to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleProfileMenu(){
+        let menu = document.getElementById("profileMenu");
+        if(menu){
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        }
+    }
+
+    document.addEventListener("click", function(e){
+        let wrapper = document.querySelector(".profile-wrapper");
+        let menu = document.getElementById("profileMenu");
+
+        if(wrapper && !wrapper.contains(e.target) && menu){
+            menu.style.display = "none";
+        }
+    });
+</script>
+
+<script>
+function toggleNotif() {
+    var box = document.getElementById("notifSection");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+</script>
+
+    <script src="{{ url_for('static', filename='js/ovacare-motion.js') }}" defer></script>
+</body>
+</html>

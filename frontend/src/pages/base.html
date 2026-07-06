@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OvaCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ovacare-motion.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">OvaCare</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+
+            {% if session.get("user_id") %}
+                <a href="{{ url_for('profile') }}">Profile</a>
+                <a href="{{ url_for('stress_quiz') }}">Stress Quiz</a>
+                <a href="{{ url_for('stress_result') }}">Stress Result</a>
+                <a href="{{ url_for('bmi') }}">BMI</a>
+                <a href="{{ url_for('pcod_test') }}">PCOD Risk Screening</a>
+                <a href="{{ url_for('diet') }}">Diet</a>
+                <a href="{{ url_for('exercise') }}">Exercise</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('chatbot') }}">Chatbot</a>
+                <span class="nav-user">{{ session.get("user_name") }}</span>
+                <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+            {% else %}
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('login') }}" class="nav-btn">Login</a>
+                <a href="{{ url_for('register') }}" class="nav-btn">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="page-wrapper">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-wrap">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='js/ovacare-motion.js') }}" defer></script>
+</body>
+</html>
